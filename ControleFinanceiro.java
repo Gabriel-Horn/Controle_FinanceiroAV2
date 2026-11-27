@@ -8,6 +8,8 @@ public class ControleFinanceiro {
         Scanner sc_opcao = new Scanner(System.in);
         Scanner sc_descmeta = new Scanner(System.in);
         Scanner sc_valmeta = new Scanner(System.in);
+        Scanner sc_opcaometa = new Scanner(System.in);
+        
         
         
         double val_despesa = 0.00;    
@@ -54,6 +56,31 @@ public class ControleFinanceiro {
 
         System.out.println("Qual o valor?");
         val_meta = sc_descmeta.nextInt();
+        
+        System.out.print("Deseja guarda uma parte da receita para a meta? [" + desc_meta
+                + "] de R$ " + val_meta
+                + "? (1-Sim / 2-Não): ");
+        
+        int opcao_meta = sc_opcaometa.nextInt();
+
+        if (opcao_meta == 1) {
+
+            if (salario >= val_meta) {
+
+                salario = salario - val_meta;
+               
+
+                System.out.println("Valor guardado com sucesso!");
+                System.out.println("Saldo Atual: R$ " + salario);
+
+            } else {
+                System.out.println("Saldo insuficiente.");
+            }
+
+        } else {
+            System.out.println("Pagamento cancelado.");
+        }
+
 
         
         
