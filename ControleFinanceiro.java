@@ -5,6 +5,7 @@ public class ControleFinanceiro {
         Scanner sc_sal = new Scanner(System.in);
         Scanner sc_desp = new Scanner(System.in);
         Scanner sc_vald = new Scanner(System.in);
+        Scanner sc_opcao = new Scanner(System.in);
         
         
         double val_despesa = 0.00;    
@@ -19,6 +20,29 @@ public class ControleFinanceiro {
 
         System.out.println("Qual o valor da sua despesa?");
         val_despesa = sc_vald.nextInt();
+
+        System.out.print("Deseja pagar a despesa [" + desc_despesa
+                + "] de R$ " + val_despesa
+                + "? (1-Sim / 2-Não): ");
+        int opcao = sc_opcao.nextInt();
+
+        if (opcao == 1) {
+
+            if (salario >= val_despesa) {
+
+                salario = salario - val_despesa;
+               
+
+                System.out.println("Despesa paga com sucesso!");
+                System.out.println("Saldo Atual: R$ " + salario);
+
+            } else {
+                System.out.println("Saldo insuficiente.");
+            }
+
+        } else {
+            System.out.println("Pagamento cancelado.");
+        }
         
         
         
