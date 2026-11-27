@@ -6,11 +6,16 @@ public class ControleFinanceiro {
         Scanner sc_desp = new Scanner(System.in);
         Scanner sc_vald = new Scanner(System.in);
         Scanner sc_opcao = new Scanner(System.in);
+        Scanner sc_descmeta = new Scanner(System.in);
+        Scanner sc_valmeta = new Scanner(System.in);
         
         
         double val_despesa = 0.00;    
         double salario = 0.00;
-        String desc_despesa = "";        
+        String desc_despesa = "";
+        double val_meta = 0.00;
+        String desc_meta = "";  
+              
 
         System.out.println("Qual o seu Salário (Coloque em números)");
         salario = sc_sal.nextInt();
@@ -43,6 +48,13 @@ public class ControleFinanceiro {
         } else {
             System.out.println("Pagamento cancelado.");
         }
+
+        System.out.println("Qual a descrição da sua meta ou objetivo financeiro?");
+        desc_meta = sc_descmeta.nextLine();
+
+        System.out.println("Qual o valor?");
+        val_meta = sc_descmeta.nextInt();
+
         
         
         
